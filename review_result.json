@@ -1,0 +1,17 @@
+{
+    "pr_number": 228,
+    "repo_name": "revi-integrator",
+    "code_changes": [
+        {
+            "file_name": "prisma/schema.prisma",
+            "code": "@@map(\"whatsapp_orders\")\n }"
+        },
+        {
+            "file_name": "src/integrations-config/services/integrations-config.service.ts",
+            "code": "@@ export class IntegrationsConfigService {\n       config: params.withCompleteConfig\n         ? integration.config\n         : (this.filterIntegrationConfig(\n+          integration.source,\n+          integration.config,\n+        ) as unknown as Record<string, any>),\n     }));\n   }"
+        }
+    ],
+    "review_comments": [
+        {
+            "comments": [
+                
