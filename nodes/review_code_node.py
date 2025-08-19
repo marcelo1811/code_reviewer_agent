@@ -4,9 +4,9 @@ from state import GraphState
 def review_code_node(state: GraphState):
     print('---REVIEW_CODE_NODE---')
     code_changes = state['code_changes']
-    review_comments = []
+    reviews = []
     for code_change in code_changes:
-        # service or handler
+        print(f"reviewing - {code_change['file_name']}")
         file_name = code_change['file_name'].lower()
         if 'service' in file_name or 'handler' in file_name:
             result = code_reviewer_chain.invoke({
@@ -19,10 +19,21 @@ def review_code_node(state: GraphState):
                 - every function must be private
                 """
             })
-            review_comments.append({
+            reviews.append({
+                'comments': [c.model_dump() for c in result.comments],
+                'file_name': code_change['file_name']
+            })
+        else:
+            result = code_reviewer_chain.invoke({
+                'code_changes': code_change['code'],
+                'code_review_guidelines': """
+                - follow the best practices of the language
+                """
+            })
+            reviews.append({
                 'comments': [c.model_dump() for c in result.comments],
                 'file_name': code_change['file_name']
             })
     return {
-        'review_comments': review_comments
+        'reviews': reviews
     }

@@ -51,10 +51,7 @@ class PullRequestFetcher:
     @classmethod
     def fetch_files(self, repo_name, pr_number):
         """Busca todos os arquivos de um PR."""
+        print(f"fetching files from {repo_name} - {pr_number}")
         url = f"https://api.github.com/repos/{REPO_OWNER}/{repo_name}/pulls/{pr_number}/files"
         response = requests.get(url, headers=self.HEADERS)
-        print({
-            'url': url,
-            'headers': self.HEADERS,
-        })
         return response.json()

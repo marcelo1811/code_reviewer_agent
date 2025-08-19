@@ -11,38 +11,36 @@ if __name__ == "__main__":
         "repo_name": "revi-integrator",
         "pr_number": 228
     })
+    
+    print('---GENERATING REVIEW REPORT---')
+    reviews = result['reviews']
+    
+    # comments_by_file eg:
+    # { [file_name]: [{ [hunk]: comment[] }] }
+    comments_by_file = {}
 
-    # save to txt file
-    review_comments = result['review_comments']
-
-    # human readable print
-    print('-' * 100)
-    print(review_comments)
-    print('-' * 100)
-
-    # print human readable
-    print('-' * 100)
-    file_comments = {}
-    for file_result in review_comments:
-        file_name = file_result['file_name']
-        print(f"File: {file_result['file_name']}")
-        print()
-        hunk_comments = {}
-        for comment in file_result['comments']:
-            if comment['hunk'] not in hunk_comments:
-                hunk_comments[comment['hunk']] = []
-            hunk_comments[comment['hunk']].append(comment['comment'])
+    for review in reviews:
+        file_name = review['file_name']
         
-        if file_name not in file_comments:
-            file_comments[file_name] = []
-        file_comments[file_name].append(hunk_comments)
+        # comments_by_hunk eg:
+        # { [hunk]: comment[] }
+        comments_by_hunk = {}
 
-    print(file_comments)
+        for comment in review['comments']:
+            if comment['hunk'] not in comments_by_hunk:
+                comments_by_hunk[comment['hunk']] = []
+            comments_by_hunk[comment['hunk']].append(comment['comment'])
+        
+        if file_name not in comments_by_file:
+            comments_by_file[file_name] = []
+        comments_by_file[file_name].append(comments_by_hunk)
+
+
     with open("review_report.md", "w", encoding="utf-8") as f:
-        for file_name, hunk_comments_list in file_comments.items():
+        for file_name, hunk_comments_list in comments_by_file.items():
             f.write(f"# {file_name}\n\n")
-            for hunk_comments in hunk_comments_list:
-                for hunk, comments in hunk_comments.items():
+            for comments_by_hunk in hunk_comments_list:
+                for hunk, comments in comments_by_hunk.items():
                     f.write("```diff\n")
                     f.write(hunk + "\n")
                     f.write("```\n\n")
@@ -51,4 +49,4 @@ if __name__ == "__main__":
                         f.write(f"- **{index}.** {comment}\n")
                     f.write("\n---\n\n")
 
-    print('---ENDING REVIEW---')
+    print('You can find the review report in the `review_report.md` file')

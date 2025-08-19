@@ -21,4 +21,4 @@ class GraphState(TypedDict):
     pr_number: int
     repo_name: str
     code_changes: list[CodeChange]
-    review_comments: Any
+    reviews: Any
