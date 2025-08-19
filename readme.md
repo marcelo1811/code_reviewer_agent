@@ -15,12 +15,7 @@ An intelligent AI-powered code review system that automatically analyzes pull re
 
 The project follows a graph-based workflow architecture using LangGraph:
 
-```
-┌─────────────────────┐    ┌─────────────────────┐    ┌─────────────────┐
-│ Fetch Code Changes │ -> │   Review Code      │ -> │   Generate      │
-│      Node          │    │      Node          │    │    Report       │
-└─────────────────────┘    └─────────────────────┘    └─────────────────┘
-```
+![Graph Visualization](graph.png)
 
 ### Core Components
 
@@ -42,7 +37,7 @@ The project follows a graph-based workflow architecture using LangGraph:
 
 1. **Clone the repository**
    ```bash
-   git clone <your-repo-url>
+   git clone https://github.com/marcelo1811/code_reviewer_agent.git
    cd code_reviewer_agent
    ```
 
@@ -56,7 +51,7 @@ The project follows a graph-based workflow architecture using LangGraph:
    ```bash
    GITHUB_TOKEN=your_github_token_here
    OPENAI_API_KEY=your_openai_api_key_here
-   REPO_OWNER = "your_github_username"
+   REPO_OWNER=your_github_username
    ```
 
 ### Usage
@@ -166,35 +161,5 @@ code_reviewer_agent/
 - **LangChain**: AI/LLM integration
 - **OpenAI**: GPT-4o-mini model access
 - **GitHub API**: Pull request fetching
-
-## 🤝 Contributing
-
-1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Add tests if applicable
-5. Submit a pull request
-
-## 📝 License
-
-[Add your license information here]
-
-## 🆘 Support
-
-For issues and questions:
-- Create an issue in the repository
-- Check the existing documentation
-- Review the code examples
-
-## 🔮 Future Enhancements
-
-- [ ] Support for multiple repository providers
-- [ ] Integration with CI/CD pipelines
-- [ ] Custom review templates
-- [ ] Review history and analytics
-- [ ] Team collaboration features
-- [ ] Automated PR commenting
-
----
 
 **Built with ❤️ using LangGraph and OpenAI**
